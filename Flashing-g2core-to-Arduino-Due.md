@@ -17,18 +17,18 @@ Here is the process for MacOS
 7) In the terminal window, move to the directory you found in step 2 using:
  ``cd /Users/brettbalder/GitHub/arduino-flash-tools/tools_darwin/bossac/bin``
 
-7) Use the bossac application to flash g2core to the Arduino like using:
+7) Use the bossac application to flash g2core to the Arduino using:
 
-``./bossac -e -w -v -b /Users/brettbalder/GitHub/g2/g2core/bin/Craniobot-CranioShield/g2core.bin``
+  ``./bossac -e -w -v -b /Users/brettbalder/GitHub/g2/g2core/bin/Craniobot-CranioShield/g2core.bin``
 
-If all goes well you should see something like:
+  If all goes well you should see something like:
 
-``Device found on cu.usbmodem1411.
-Erase flash.
-Write 166320 bytes to flash
-[==============================] 100% (650/650 pages).
-Verify 166320 bytes of flash
-[==============================] 100% (650/650 pages).
-Verify successful.
-Set boot flash true.``
+  ``Device found on cu.usbmodem1411.
+  Erase flash.
+  Write 166320 bytes to flash
+  [==============================] 100% (650/650 pages).
+  Verify 166320 bytes of flash
+  [==============================] 100% (650/650 pages).
+  Verify successful.
+  Set boot flash true.``
 
