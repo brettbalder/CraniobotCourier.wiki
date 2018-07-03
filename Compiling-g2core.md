@@ -15,6 +15,6 @@ Since I did all of my development on a Mac, windows users will have to look for 
 
 4. Now click on Product > Build. If all goes well, you should see a "Build succeeded" popup. You should now have a binary file (.bin) called "g2core.bin" located at:
 
-	/g2/g2core/bin/Craniobot-CranioShield/g2core.bin
+        /g2/g2core/bin/Craniobot-CranioShield/g2core.bin
 
-	This is the file you will flash to the Arduino.
+This is the file you will flash to the Arduino.
