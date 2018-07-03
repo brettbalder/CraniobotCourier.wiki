@@ -1,4 +1,4 @@
-# Opening the GUI
+##  Opening the GUI
 To start the GUI, open "CraniobotCourier.m" in Matlab and press "Run"
 
 # Connecting to the Craniobot
