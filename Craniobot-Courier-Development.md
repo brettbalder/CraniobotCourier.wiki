@@ -7,31 +7,31 @@ There are two main files for the GUI: the CraniobotCourier.m and .fig files. The
 This is the meat-and-potatoes of the GUI. The code is currently divided into nine sections that deal with the different parts of the GUI: Initializers, Port Connection, Console/Command Line, Jogging, Axis Controls, Menus and Program Generation, File Manager, Keyboard Shortcuts, and Auxiliary. These are somewhat visible divisions that are apparent when looking at the GUI window, with the exception of Auxiliary which is what happens "under the hood" but isn't directly tied to a GUI element.
 
 ## Important Functions
-# CraniobotCourier_OpeneningFcn()
+### CraniobotCourier_OpeneningFcn()
 
 Located in the Initializers section. This is where all persistent data is stored so that it can be shared between all of the different functions. This data is stored in the "handles" struct which contains the handles to all GUI elements in addition to any custom data the user wants to append to the struct. Anything additions to the struct should be initialized here.
 
-# connectButton_Callback()
+### connectButton_Callback()
 
 Located in the Port Connection section. Many of the GUIs features are disabled until after the CNC connection has been opened, which happens in this function. It also sends a few communication settings to ensure proper communication between the GUI and machine.
 
-# sendFileButton_Callback()
+### sendFileButton_Callback()
 
 Located in the File Manager section. This function manages the Linemode Protocal for flow control of serial data (See the g2core wiki for more background). This function attempts to keep the controller's serial buffer mostly filled at all times without overfilling or starving it. If you notice communication issues during scripted operations like probing or milling, check here first. If too much data is sent to the controller, it may end up deleting parts of gcode strings or completely skipping lines. Future developers may need to tweak this if issues arise. 
 
-# BytesAvailable()
+### BytesAvailable()
 
 Located in the Auxiliary section. Any communications from the controller back to the GUI go through this function first. Since the serial communication is set to asynchronous (in connectButton_Callback), it runs automatically in the background and shouldn't be an issue. Remove the colon after "newData = fscanf(device) line for debugging communication issues.
 
-# interpretJson()
+### interpretJson()
 
 Located in the Auxiliary section. The GUI expects all communication to be in JSON format. When JSON formatted text is received in BytesAvailable(), it is sent here to be parsed. A simple switch-case statement allows different operations to be made given what information is being sent from the controller. See the G2core wiki to see which json objects you can expect (status reports, regular reports, gcode echo, etc.).
 
-# statusReportJson()
+### statusReportJson()
 
 Located in the Auxiliary section. Similar to interpret Json, but I separated it for ease of tracking machine parameters in real time.
 
-# updateSkullPoints()
+### updateSkullPoints()
 
 Located in the Auxiliary section. Any time a probe reports comes in, this function takes the data and stores it to the handles.skullPoints variable.
 
